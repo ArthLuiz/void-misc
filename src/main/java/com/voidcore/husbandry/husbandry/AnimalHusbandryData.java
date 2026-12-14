@@ -1,5 +1,6 @@
 package com.voidcore.husbandry.husbandry;
 
+import com.voidcore.husbandry.config.ModConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.animal.Animal;
 
@@ -37,6 +38,10 @@ public class AnimalHusbandryData {
         t.putInt("CooldownDays", cooldownDays);
         t.putLong("LastSeasonDay", lastSeasonDay);
         animal.getPersistentData().put(KEY, t);
+    }
+
+    public void triggerProduceCooldown() {
+        this.cooldownDays = Math.max(0, ModConfig.ANIMAL_PRODUCE_COOLDOWN_DAYS.get());
     }
 
     public void syncWithSeasonDay(long currentSeasonDay) {

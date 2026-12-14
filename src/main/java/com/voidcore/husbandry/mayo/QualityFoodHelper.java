@@ -11,7 +11,7 @@ import net.minecraft.world.item.component.CustomData;
 public final class QualityFoodHelper {
 
     public static final int QUALITY_NORMAL = 0;
-    public static final int QUALITY_SILVER = 1;
+    public static final int QUALITY_IRON = 1;
     public static final int QUALITY_GOLD = 2;
     public static final int QUALITY_DIAMOND = 3;
 
@@ -26,6 +26,7 @@ public final class QualityFoodHelper {
     public static int getQualityTier(ItemStack stack) {
         if (stack.isEmpty()) return QUALITY_NORMAL;
 
+        // 1. Check CustomData (1.21.1 NBT / custom_data component)
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data != null) {
             CompoundTag tag = data.copyTag();
@@ -37,16 +38,119 @@ public final class QualityFoodHelper {
             if (tag.contains("Quality")) return tag.getInt("Quality");
             if (tag.contains("quality")) return tag.getInt("quality");
         }
+
+        // 2. Fallback: reflect any Quality Food data component on ItemStack in 1.21.1
+        try {
+            for (var typed : stack.getComponents()) {
+                String compName = typed.type().toString().toLowerCase();
+                if (compName.contains("quality")) {
+                    Object val = typed.value();
+                    int tier = extractTierFromObject(val);
+                    if (tier > QUALITY_NORMAL) {
+                        return tier;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return QUALITY_NORMAL;
+    }
+
+    private static int extractTierFromObject(Object obj) {
+        if (obj == null) return QUALITY_NORMAL;
+        if (obj instanceof Integer i) return i;
+        if (obj instanceof Enum<?> e) {
+            String name = e.name().toLowerCase();
+            if (name.contains("diamond") || name.contains("iridium")) return QUALITY_DIAMOND;
+            if (name.contains("gold")) return QUALITY_GOLD;
+            if (name.contains("iron") || name.contains("silver")) return QUALITY_IRON;
+            return QUALITY_NORMAL;
+        }
+        try {
+            for (var method : obj.getClass().getMethods()) {
+                if (method.getParameterCount() == 0) {
+                    String mName = method.getName().toLowerCase();
+                    if (mName.equals("quality") || mName.equals("getquality") || mName.equals("tier") || mName.equals("gettiertype") || mName.equals("type")) {
+                        Object res = method.invoke(obj);
+                        int tier = extractTierFromObject(res);
+                        if (tier > QUALITY_NORMAL) return tier;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
         return QUALITY_NORMAL;
     }
 
     public static void applyQualityTier(ItemStack stack, int tier) {
         if (stack.isEmpty() || tier <= QUALITY_NORMAL) return;
+
+        // Write into CustomData so tooltips / NBT readers see quality_food.quality
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
             CompoundTag qf = tag.getCompound("quality_food");
             qf.putInt("quality", tier);
             tag.put("quality_food", qf);
         });
+
+        // Also mirror into any Quality Food component on the stack if present in 1.21.1
+        try {
+            for (var typed : stack.getComponents()) {
+                String compName = typed.type().toString().toLowerCase();
+                if (compName.contains("quality")) {
+                    Object val = typed.value();
+                    if (val != null) {
+                        Class<?> cls = val.getClass();
+                        if (cls.isRecord()) {
+                            var components = cls.getRecordComponents();
+                            Object[] args = new Object[components.length];
+                            Class<?>[] argTypes = new Class<?>[components.length];
+                            for (int i = 0; i < components.length; i++) {
+                                argTypes[i] = components[i].getType();
+                                Object curVal = components[i].getAccessor().invoke(val);
+                                String cName = components[i].getName().toLowerCase();
+                                if (cName.contains("quality") || cName.contains("tier")) {
+                                    if (argTypes[i] == int.class || argTypes[i] == Integer.class) {
+                                        args[i] = tier;
+                                    } else if (argTypes[i].isEnum()) {
+                                        args[i] = mapTierToEnum(argTypes[i], tier, curVal);
+                                    } else {
+                                        args[i] = curVal;
+                                    }
+                                } else {
+                                    args[i] = curVal;
+                                }
+                            }
+                            Object updated = cls.getConstructor(argTypes).newInstance(args);
+                            @SuppressWarnings("unchecked")
+                            net.minecraft.core.component.DataComponentType<Object> rawType =
+                                    (net.minecraft.core.component.DataComponentType<Object>) typed.type();
+                            stack.set(rawType, updated);
+                            break;
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static Object mapTierToEnum(Class<?> enumClass, int tier, Object fallback) {
+        Object[] constants = enumClass.getEnumConstants();
+        if (constants == null || constants.length == 0) return fallback;
+        String target = switch (tier) {
+            case QUALITY_DIAMOND -> "diamond";
+            case QUALITY_GOLD -> "gold";
+            case QUALITY_IRON -> "iron";
+            default -> "none";
+        };
+        for (Object c : constants) {
+            String n = c.toString().toLowerCase();
+            if (n.contains(target) || (tier == QUALITY_DIAMOND && n.contains("iridium"))) {
+                return c;
+            }
+        }
+        return fallback;
     }
 
     public static ItemStack resolveMayonnaiseOutput(ItemStack eggInput) {

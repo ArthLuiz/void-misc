@@ -1,10 +1,13 @@
 package com.voidcore.husbandry;
 
+import com.voidcore.husbandry.config.ModConfig;
 import com.voidcore.husbandry.husbandry.AnimalEventHandler;
 import com.voidcore.husbandry.network.AnimalStatusPayload;
 import com.voidcore.husbandry.registry.ModRegistries;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -13,7 +16,9 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class VoidHusbandryMod {
     public static final String MOD_ID = "voidhusbandry";
 
-    public VoidHusbandryMod(IEventBus modEventBus) {
+    public VoidHusbandryMod(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(Type.COMMON, ModConfig.SPEC, "voidhusbandry-common.toml");
+
         ModRegistries.BLOCKS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
         ModRegistries.BLOCK_ENTITIES.register(modEventBus);

@@ -20,14 +20,12 @@ public class AnimalStatusScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics, mouseX, mouseY, partialTick);
-
-        int boxWidth = 210;
-        int boxHeight = 140;
+        int boxWidth = 216;
+        int boxHeight = 144;
         int x = (this.width - boxWidth) / 2;
         int y = (this.height - boxHeight) / 2;
 
-        graphics.fill(x, y, x + boxWidth, y + boxHeight, 0xE62B1D14);
+        graphics.fill(x, y, x + boxWidth, y + boxHeight, 0xF2241710);
         graphics.renderOutline(x, y, boxWidth, boxHeight, 0xFFD9A05B);
 
         graphics.drawCenteredString(this.font, "§6§l" + data.animalName(), x + boxWidth / 2, y + 10, 0xFFFFFF);
@@ -47,7 +45,7 @@ public class AnimalStatusScreen extends Screen {
                 ? "§e" + data.cooldownDays() + " dia(s) restante(s)"
                 : "§aPronto para produzir";
         graphics.drawString(this.font, "§dCooldown: " + cdTxt, x + 14, y + 104, 0xFFFFFF);
-        graphics.drawString(this.font, "§8Dia Sazonal: #" + data.seasonDay(), x + 14, y + 122, 0xAAAAAA);
+        graphics.drawString(this.font, "§8Dia Sazonal: #" + data.seasonDay(), x + 14, y + 124, 0xAAAAAA);
 
         super.render(graphics, mouseX, mouseY, partialTick);
     }
