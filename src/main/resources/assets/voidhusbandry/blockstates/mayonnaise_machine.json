@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north,stage=0": { "model": "voidhusbandry:block/mayonnaise_machine_off" },
+    "facing=south,stage=0": { "model": "voidhusbandry:block/mayonnaise_machine_off", "y": 180 },
+    "facing=west,stage=0":  { "model": "voidhusbandry:block/mayonnaise_machine_off", "y": 270 },
+    "facing=east,stage=0":  { "model": "voidhusbandry:block/mayonnaise_machine_off", "y": 90 },
+    "facing=north,stage=1": { "model": "voidhusbandry:block/mayonnaise_machine" },
+    "facing=south,stage=1": { "model": "voidhusbandry:block/mayonnaise_machine", "y": 180 },
+    "facing=west,stage=1":  { "model": "voidhusbandry:block/mayonnaise_machine", "y": 270 },
+    "facing=east,stage=1":  { "model": "voidhusbandry:block/mayonnaise_machine", "y": 90 },
+    "facing=north,stage=2": { "model": "voidhusbandry:block/mayonnaise_machine_done" },
+    "facing=south,stage=2": { "model": "voidhusbandry:block/mayonnaise_machine_done", "y": 180 },
+    "facing=west,stage=2":  { "model": "voidhusbandry:block/mayonnaise_machine_done", "y": 270 },
+    "facing=east,stage=2":  { "model": "voidhusbandry:block/mayonnaise_machine_done", "y": 90 }
+  }
+}

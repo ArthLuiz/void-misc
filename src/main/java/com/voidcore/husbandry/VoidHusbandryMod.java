@@ -1,0 +1,34 @@
+package com.voidcore.husbandry;
+
+import com.voidcore.husbandry.husbandry.AnimalEventHandler;
+import com.voidcore.husbandry.network.AnimalStatusPayload;
+import com.voidcore.husbandry.registry.ModRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+@Mod(VoidHusbandryMod.MOD_ID)
+public class VoidHusbandryMod {
+    public static final String MOD_ID = "voidhusbandry";
+
+    public VoidHusbandryMod(IEventBus modEventBus) {
+        ModRegistries.BLOCKS.register(modEventBus);
+        ModRegistries.ITEMS.register(modEventBus);
+        ModRegistries.BLOCK_ENTITIES.register(modEventBus);
+        ModRegistries.CREATIVE_TABS.register(modEventBus);
+
+        modEventBus.addListener(this::registerPayloads);
+        NeoForge.EVENT_BUS.register(AnimalEventHandler.class);
+    }
+
+    private void registerPayloads(final RegisterPayloadHandlersEvent event) {
+        final PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToClient(
+                AnimalStatusPayload.TYPE,
+                AnimalStatusPayload.STREAM_CODEC,
+                AnimalStatusPayload::handleClient
+        );
+    }
+}
