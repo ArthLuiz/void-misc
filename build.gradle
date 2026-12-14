@@ -11,10 +11,8 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
-    maven {
-        name = "CurseMaven"
-        url = "https://cursemaven.com"
-        content { includeGroup "curse.maven" }
+    flatDir {
+        dirs 'libs'
     }
 }
 
@@ -45,8 +43,7 @@ neoForge {
 }
 
 dependencies {
-    compileOnly "curse.maven:serene-seasons-291874:5843595"
-    compileOnly "curse.maven:glitchcore-955399:5787839"
+    compileOnly files('libs/SereneSeasons-neoforge-1.21.1-10.1.0.3.jar')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
