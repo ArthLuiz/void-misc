@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voidhusbandry:item/birt_mayonnaise"
+  }
+}
