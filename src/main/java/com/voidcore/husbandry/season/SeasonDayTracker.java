@@ -1,6 +1,7 @@
 package com.voidcore.husbandry.season;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import sereneseasons.api.season.ISeasonState;
 import sereneseasons.api.season.SeasonHelper;
@@ -18,7 +19,7 @@ public final class SeasonDayTracker {
 
     private static final class SereneBridge {
         private static long getSeasonDay(ServerLevel level) {
-            ISeasonState state = SeasonHelper.getServerSeasonState(level);
+            ISeasonState state = SeasonHelper.getSeasonState((Level) level);
             if (state == null) {
                 return level.getDayTime() / 24000L;
             }

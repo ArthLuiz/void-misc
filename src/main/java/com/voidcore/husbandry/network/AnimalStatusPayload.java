@@ -24,16 +24,31 @@ public record AnimalStatusPayload(
     public static final Type<AnimalStatusPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(VoidHusbandryMod.MOD_ID, "animal_status"));
 
+    private record TailData(
+            boolean pettedToday,
+            boolean fedToday,
+            int cooldownDays,
+            long seasonDay
+    ) {
+        static final StreamCodec<ByteBuf, TailData> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, TailData::pettedToday,
+                ByteBufCodecs.BOOL, TailData::fedToday,
+                ByteBufCodecs.VAR_INT, TailData::cooldownDays,
+                ByteBufCodecs.VAR_LONG, TailData::seasonDay,
+                TailData::new
+        );
+    }
+
     public static final StreamCodec<ByteBuf, AnimalStatusPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, AnimalStatusPayload::entityId,
             ByteBufCodecs.STRING_UTF8, AnimalStatusPayload::animalName,
             ByteBufCodecs.VAR_INT, AnimalStatusPayload::affection,
             ByteBufCodecs.VAR_INT, AnimalStatusPayload::mood,
-            ByteBufCodecs.BOOL, AnimalStatusPayload::pettedToday,
-            ByteBufCodecs.BOOL, AnimalStatusPayload::fedToday,
-            ByteBufCodecs.VAR_INT, AnimalStatusPayload::cooldownDays,
-            ByteBufCodecs.VAR_LONG, AnimalStatusPayload::seasonDay,
-            AnimalStatusPayload::new
+            TailData.CODEC, p -> new TailData(p.pettedToday(), p.fedToday(), p.cooldownDays(), p.seasonDay()),
+            (id, name, aff, mood, tail) -> new AnimalStatusPayload(
+                    id, name, aff, mood,
+                    tail.pettedToday(), tail.fedToday(), tail.cooldownDays(), tail.seasonDay()
+            )
     );
 
     @Override
