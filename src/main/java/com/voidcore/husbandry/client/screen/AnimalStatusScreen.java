@@ -19,6 +19,11 @@ public class AnimalStatusScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Intentionally empty: avoid calling vanilla blur / menu blur shader pass on open Screen
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         int boxWidth = 216;
         int boxHeight = 144;
