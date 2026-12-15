@@ -33,7 +33,7 @@ public final class QualityFoodHelper {
 
     public static boolean isValidEgg(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        return stack.is(Items.EGG) || stack.is(ModRegistries.LARGE_EGG.get())
+        return stack.is(Items.EGG)
                 || stack.getDescriptionId().toLowerCase().contains("egg");
     }
 
@@ -165,7 +165,7 @@ public final class QualityFoodHelper {
 
     public static ItemStack resolveMayonnaiseOutput(ItemStack eggInput) {
         int quality = getQualityTier(eggInput);
-        boolean isLarge = eggInput.is(ModRegistries.LARGE_EGG.get());
+        boolean isLarge = false;
 
         Item outItem;
         if (quality >= QUALITY_GOLD) {

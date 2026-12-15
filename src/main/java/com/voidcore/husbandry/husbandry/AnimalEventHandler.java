@@ -48,7 +48,7 @@ public final class AnimalEventHandler {
                 } else if (entityId.equals("naturalist:duck") || entityId.contains("duck")) {
                     eggOut = ModRegistries.LARGE_DUCK_EGG.get().getDefaultInstance();
                 } else {
-                    eggOut = ModRegistries.LARGE_EGG.get().getDefaultInstance();
+                    eggOut = Items.EGG.getDefaultInstance();
                 }
                 eggOut.setCount(mult);
                 QualityFoodHelper.applyQualityFromHearts(eggOut, data.affection / 100);
