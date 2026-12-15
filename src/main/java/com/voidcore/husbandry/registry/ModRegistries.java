@@ -19,8 +19,6 @@ public final class ModRegistries {
     public static final DeferredItem<Item> MAYONNAISE = registerMayo("mayonnaise", 4, 0.4f);
     public static final DeferredItem<Item> GOLDEN_MAYONNAISE = registerMayo("golden_mayonnaise", 8, 0.8f);
     public static final DeferredItem<Item> LARGE_MAYONNAISE = registerMayo("large_mayonnaise", 6, 0.6f);
-    public static final DeferredItem<Item> DUCK_MAYONNAISE = registerMayo("duck_mayonnaise", 5, 0.5f);
-    public static final DeferredItem<Item> LARGE_DUCK_MAYONNAISE = registerMayo("large_duck_mayonnaise", 7, 0.7f);
     public static final DeferredItem<Item> GOOSE_MAYONNAISE = registerMayo("goose_mayonnaise", 6, 0.6f);
     public static final DeferredItem<Item> PARROT_MAYONNAISE = registerMayo("parrot_mayonnaise", 6, 0.6f);
     public static final DeferredItem<Item> SNIFFER_MAYONNAISE = registerMayo("sniffer_mayonnaise", 8, 0.8f);
@@ -41,7 +39,6 @@ public final class ModRegistries {
     public static final DeferredItem<Item> ANIMAL_CRACKER = ITEMS.registerSimpleItem("animal_cracker", new Item.Properties().stacksTo(16));
 
     // Ovos, leites, la fina e trufas
-    public static final DeferredItem<Item> LARGE_EGG = registerFood("large_egg", 3, 0.3f, 16);
     public static final DeferredItem<Item> LARGE_DUCK_EGG = registerFood("large_duck_egg", 4, 0.4f, 16);
     public static final DeferredItem<Item> OSTRICH_EGG = registerFood("ostrich_egg", 5, 0.5f, 16);
     public static final DeferredItem<Item> CRACKED_EGG = ITEMS.registerSimpleItem("cracked_egg", new Item.Properties().stacksTo(16));
@@ -63,8 +60,6 @@ public final class ModRegistries {
                     .displayItems((params, output) -> {
                         output.accept(MAYONNAISE.get());
                         output.accept(LARGE_MAYONNAISE.get());
-                        output.accept(DUCK_MAYONNAISE.get());
-                        output.accept(LARGE_DUCK_MAYONNAISE.get());
                         output.accept(GOLDEN_MAYONNAISE.get());
                         output.accept(GOOSE_MAYONNAISE.get());
                         output.accept(PARROT_MAYONNAISE.get());
@@ -82,7 +77,6 @@ public final class ModRegistries {
                         output.accept(MIRACLE_POTION.get());
                         output.accept(FRIENDSHIP_NECKLACE.get());
                         output.accept(ANIMAL_CRACKER.get());
-                        output.accept(LARGE_EGG.get());
                         output.accept(LARGE_DUCK_EGG.get());
                         output.accept(OSTRICH_EGG.get());
                         output.accept(CRACKED_EGG.get());
