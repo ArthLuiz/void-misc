@@ -17,6 +17,20 @@ public final class QualityFoodHelper {
 
     private QualityFoodHelper() {}
 
+    public static int tierFromHearts(int hearts) {
+        if (hearts >= 9) return QUALITY_DIAMOND;
+        if (hearts >= 6) return QUALITY_GOLD;
+        if (hearts >= 3) return QUALITY_IRON;
+        return QUALITY_NORMAL;
+    }
+
+    public static void applyQualityFromHearts(ItemStack stack, int hearts) {
+        int tier = tierFromHearts(hearts);
+        if (tier > QUALITY_NORMAL) {
+            applyQualityTier(stack, tier);
+        }
+    }
+
     public static boolean isValidEgg(ItemStack stack) {
         if (stack.isEmpty()) return false;
         return stack.is(Items.EGG) || stack.is(ModRegistries.LARGE_EGG.get())
@@ -26,7 +40,6 @@ public final class QualityFoodHelper {
     public static int getQualityTier(ItemStack stack) {
         if (stack.isEmpty()) return QUALITY_NORMAL;
 
-        // 1. Check CustomData (1.21.1 NBT / custom_data component)
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data != null) {
             CompoundTag tag = data.copyTag();
@@ -39,7 +52,6 @@ public final class QualityFoodHelper {
             if (tag.contains("quality")) return tag.getInt("quality");
         }
 
-        // 2. Fallback: reflect any Quality Food data component on ItemStack in 1.21.1
         try {
             for (var typed : stack.getComponents()) {
                 String compName = typed.type().toString().toLowerCase();
@@ -86,14 +98,12 @@ public final class QualityFoodHelper {
     public static void applyQualityTier(ItemStack stack, int tier) {
         if (stack.isEmpty() || tier <= QUALITY_NORMAL) return;
 
-        // Write into CustomData so tooltips / NBT readers see quality_food.quality
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
             CompoundTag qf = tag.getCompound("quality_food");
             qf.putInt("quality", tier);
             tag.put("quality_food", qf);
         });
 
-        // Also mirror into any Quality Food component on the stack if present in 1.21.1
         try {
             for (var typed : stack.getComponents()) {
                 String compName = typed.type().toString().toLowerCase();

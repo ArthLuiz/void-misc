@@ -6,7 +6,6 @@ import com.voidcore.husbandry.registry.ModRegistries;
 import com.voidcore.husbandry.season.SeasonDayTracker;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -16,7 +15,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Goat;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.ItemStack;
@@ -113,7 +111,7 @@ public final class AnimalEventHandler {
             if (data.cooldownDays <= 0) {
                 boolean highTier = data.affection >= 500 && data.mood >= 120;
                 ItemStack milkStack = ItemStack.EMPTY;
-                if (animal instanceof Goat || entityId.contains("goat")) {
+                if (entityId.contains("goat")) {
                     milkStack = (highTier ? ModRegistries.LARGE_GOAT_MILK.get() : ModRegistries.GOAT_MILK.get()).getDefaultInstance();
                 } else if (animal instanceof Sheep || entityId.contains("sheep") || entityId.contains("ram")) {
                     milkStack = (highTier ? ModRegistries.LARGE_SHEEP_MILK.get() : ModRegistries.SHEEP_MILK.get()).getDefaultInstance();
