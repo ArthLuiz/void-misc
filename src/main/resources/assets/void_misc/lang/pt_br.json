@@ -1,0 +1,14 @@
+{
+  "block.void_misc.tree_tapper": "Extrator de Árvore",
+  "block.void_misc.tree_tapper.tooltip": "Extrai Resinas Sazonais",
+  "block.void_misc.feeding_trough": "Comedouro",
+  "block.void_misc.feeding_trough.tooltip": "Alimenta os animais próximos",
+  "item.void_misc.pine_tar": "Breu de Pinheiro",
+  "item.void_misc.truffle_oil": "Óleo de Trufa",
+  "item.void_misc.mayonnaise": "Maionese",
+  "item.void_misc.duck_mayonnaise": "Maionese de Pato",
+  "item.void_misc.void_mayonnaise": "Maionese do Vazio",
+  "item.void_misc.dino_mayonnaise": "Maionese de Dinossauro",
+  "item.void_misc.animal_feed": "Ração",
+  "item.void_misc.animal_feed.tooltip": "Usada no Comedouro para alimentar os animais"
+}

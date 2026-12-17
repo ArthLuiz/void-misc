@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "void_misc:block/tree_tapper"
+    },
+    "facing=east": {
+      "model": "void_misc:block/tree_tapper",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "void_misc:block/tree_tapper",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "void_misc:block/tree_tapper",
+      "y": 270
+    }
+  }
+}
