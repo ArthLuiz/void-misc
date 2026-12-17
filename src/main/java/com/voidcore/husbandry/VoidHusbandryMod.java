@@ -19,6 +19,7 @@ public class VoidHusbandryMod {
     public VoidHusbandryMod(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(Type.COMMON, ModConfig.SPEC, "voidhusbandry-common.toml");
 
+        ModRegistries.BLOCKS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
         ModRegistries.CREATIVE_TABS.register(modEventBus);
 

@@ -1,19 +1,35 @@
 package com.voidcore.husbandry.registry;
 
 import com.voidcore.husbandry.VoidHusbandryMod;
+import com.voidcore.husbandry.item.DrinkItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModRegistries {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(VoidHusbandryMod.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VoidHusbandryMod.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, VoidHusbandryMod.MOD_ID);
+
+    // Blocos de fazenda (com texturas originais do Society)
+    public static final DeferredBlock<Block> FEED_TROUGH = BLOCKS.register("feed_trough",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.5F)));
+    public static final DeferredItem<BlockItem> FEED_TROUGH_ITEM = ITEMS.registerSimpleBlockItem("feed_trough", FEED_TROUGH);
+
+    public static final DeferredBlock<Block> TAPPER = BLOCKS.register("tapper",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
+    public static final DeferredItem<BlockItem> TAPPER_ITEM = ITEMS.registerSimpleBlockItem("tapper", TAPPER);
 
     // Maioneses e derivados artesanais
     public static final DeferredItem<Item> MAYONNAISE = registerMayo("mayonnaise", 4, 0.4f);
@@ -26,6 +42,7 @@ public final class ModRegistries {
     public static final DeferredItem<Item> SPRINGLING_MAYONNAISE = registerMayo("springling_mayonnaise", 7, 0.7f);
     public static final DeferredItem<Item> BIRT_MAYONNAISE = registerMayo("birt_mayonnaise", 7, 0.7f);
     public static final DeferredItem<Item> TRUFFLE_OIL = ITEMS.registerSimpleItem("truffle_oil", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<Item> PINE_TAR = ITEMS.registerSimpleItem("pine_tar", new Item.Properties().stacksTo(64));
 
     // Racoes, ferramentas e itens especiais de husbandry
     public static final DeferredItem<Item> ANIMAL_FEED = ITEMS.registerSimpleItem("animal_feed");
@@ -38,17 +55,17 @@ public final class ModRegistries {
     public static final DeferredItem<Item> FRIENDSHIP_NECKLACE = ITEMS.registerSimpleItem("friendship_necklace", new Item.Properties().stacksTo(16));
     public static final DeferredItem<Item> ANIMAL_CRACKER = ITEMS.registerSimpleItem("animal_cracker", new Item.Properties().stacksTo(16));
 
-    // Ovos, leites, la fina e trufas
+    // Ovos, leites (bebidas), la fina e trufas
     public static final DeferredItem<Item> LARGE_DUCK_EGG = registerFood("large_duck_egg", 4, 0.4f, 16);
     public static final DeferredItem<Item> OSTRICH_EGG = registerFood("ostrich_egg", 5, 0.5f, 16);
     public static final DeferredItem<Item> CRACKED_EGG = ITEMS.registerSimpleItem("cracked_egg", new Item.Properties().stacksTo(16));
 
-    public static final DeferredItem<Item> MILK = registerFood("milk", 2, 0.2f, 16);
-    public static final DeferredItem<Item> LARGE_MILK = registerFood("large_milk", 4, 0.4f, 16);
-    public static final DeferredItem<Item> GOAT_MILK = registerFood("goat_milk", 3, 0.3f, 16);
-    public static final DeferredItem<Item> LARGE_GOAT_MILK = registerFood("large_goat_milk", 5, 0.5f, 16);
-    public static final DeferredItem<Item> SHEEP_MILK = registerFood("sheep_milk", 3, 0.3f, 16);
-    public static final DeferredItem<Item> LARGE_SHEEP_MILK = registerFood("large_sheep_milk", 5, 0.5f, 16);
+    public static final DeferredItem<Item> MILK = registerDrink("milk", 2, 0.2f, 16);
+    public static final DeferredItem<Item> LARGE_MILK = registerDrink("large_milk", 4, 0.4f, 16);
+    public static final DeferredItem<Item> GOAT_MILK = registerDrink("goat_milk", 3, 0.3f, 16);
+    public static final DeferredItem<Item> LARGE_GOAT_MILK = registerDrink("large_goat_milk", 5, 0.5f, 16);
+    public static final DeferredItem<Item> SHEEP_MILK = registerDrink("sheep_milk", 3, 0.3f, 16);
+    public static final DeferredItem<Item> LARGE_SHEEP_MILK = registerDrink("large_sheep_milk", 5, 0.5f, 16);
 
     public static final DeferredItem<Item> FINE_WOOL = ITEMS.registerSimpleItem("fine_wool", new Item.Properties().stacksTo(64));
     public static final DeferredItem<Item> TRUFFLE = registerFood("truffle", 3, 0.3f, 16);
@@ -58,6 +75,9 @@ public final class ModRegistries {
                     .title(Component.translatable("itemGroup.voidhusbandry"))
                     .icon(() -> MAYONNAISE.get().getDefaultInstance())
                     .displayItems((params, output) -> {
+                        output.accept(FEED_TROUGH_ITEM.get());
+                        output.accept(TAPPER_ITEM.get());
+                        output.accept(PINE_TAR.get());
                         output.accept(MAYONNAISE.get());
                         output.accept(LARGE_MAYONNAISE.get());
                         output.accept(GOLDEN_MAYONNAISE.get());
@@ -99,6 +119,12 @@ public final class ModRegistries {
         return ITEMS.registerSimpleItem(name, new Item.Properties()
                 .stacksTo(maxStack)
                 .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
+    }
+
+    private static DeferredItem<Item> registerDrink(String name, int nutrition, float saturation, int maxStack) {
+        return ITEMS.registerItem(name, props -> new DrinkItem(props
+                .stacksTo(maxStack)
+                .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build())));
     }
 
     private ModRegistries() {}

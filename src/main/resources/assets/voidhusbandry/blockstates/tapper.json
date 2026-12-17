@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voidhusbandry:block/tapper"
+    },
+    "facing=east": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 270
+    }
+  }
+}
