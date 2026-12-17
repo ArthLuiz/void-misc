@@ -53,10 +53,10 @@ public final class ClientTooltips {
         } else if (item == ModRegistries.ANIMAL_CRACKER.get()) {
             lines.add(Component.literal("Guloseima especial permanente").withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("Dobra a producao de itens do animal").withStyle(ChatFormatting.GREEN));
-        } else if (item == ModRegistries.FEED_TROUGH.get()) {
+        } else if (item == ModRegistries.FEED_TROUGH_ITEM.get()) {
             lines.add(Component.literal("Cocho de alimentacao para animais proximos").withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("Distribui racoes no dia sazonal automaticamente").withStyle(ChatFormatting.GREEN));
-        } else if (item == ModRegistries.TAPPER.get()) {
+        } else if (item == ModRegistries.TAPPER_ITEM.get()) {
             lines.add(Component.literal("Instalado na lateral de troncos de arvore").withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("Extrai resinas sazonais como Pine Tar").withStyle(ChatFormatting.GREEN));
         } else if (item == ModRegistries.PINE_TAR.get()) {
