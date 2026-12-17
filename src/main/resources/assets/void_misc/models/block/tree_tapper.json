@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "void_misc:block/tree_tapper",
-    "particle": "void_misc:block/tree_tapper"
-  }
-}
