@@ -4,8 +4,10 @@ import com.voidcore.husbandry.mayo.QualityFoodHelper;
 import com.voidcore.husbandry.network.AnimalStatusPayload;
 import com.voidcore.husbandry.registry.ModRegistries;
 import com.voidcore.husbandry.season.SeasonDayTracker;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -142,28 +144,52 @@ public final class AnimalEventHandler {
                 serverLevel.playSound(null, animal.blockPosition(), SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0F, 1.0F);
                 handledAction = true;
             }
-        } else if (held.isEmpty() && !data.pettedToday) {
-            data.pettedToday = true;
-            data.affection = Math.min(1000, data.affection + 15);
-            data.mood = Math.min(255, data.mood + 15);
-            serverLevel.sendParticles(ParticleTypes.HEART, animal.getX(), animal.getY() + 1.0, animal.getZ(), 4, 0.3, 0.3, 0.3, 0.02);
-            handledAction = true;
+        } else if (held.is(ModRegistries.MOOD_SCANNER.get())) {
+            data.save(animal);
+            PacketDistributor.sendToPlayer(player, new AnimalStatusPayload(
+                    animal.getId(),
+                    animal.getDisplayName().getString(),
+                    data.affection,
+                    data.mood,
+                    data.pettedToday,
+                    data.fedToday,
+                    data.cooldownDays,
+                    currentDay
+            ));
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        } else if (held.isEmpty()) {
+            if (!data.pettedToday) {
+                data.pettedToday = true;
+                data.affection = Math.min(1000, data.affection + 15);
+                data.mood = Math.min(255, data.mood + 15);
+                serverLevel.sendParticles(ParticleTypes.HEART, animal.getX(), animal.getY() + 1.0, animal.getZ(), 4, 0.3, 0.3, 0.3, 0.02);
+            }
+            data.save(animal);
+
+            String animalName = animal.getDisplayName().getString();
+            Component moodLine;
+            if (data.mood >= 150) {
+                moodLine = Component.literal("☺ ").withStyle(ChatFormatting.GREEN)
+                        .append(Component.literal(animalName + " está muito feliz hoje!").withStyle(ChatFormatting.WHITE));
+            } else if (data.mood >= 90) {
+                moodLine = Component.literal("☺ ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal(animalName + " parece tranquilo hoje.").withStyle(ChatFormatting.WHITE));
+            } else {
+                moodLine = Component.literal("☹ ").withStyle(ChatFormatting.RED)
+                        .append(Component.literal(animalName + " parece chateado ou com fome.").withStyle(ChatFormatting.GRAY));
+            }
+            player.displayClientMessage(moodLine, true);
+
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
         }
 
         data.save(animal);
 
-        PacketDistributor.sendToPlayer(player, new AnimalStatusPayload(
-                animal.getId(),
-                animal.getDisplayName().getString(),
-                data.affection,
-                data.mood,
-                data.pettedToday,
-                data.fedToday,
-                data.cooldownDays,
-                currentDay
-        ));
-
-        if (handledAction || held.is(ModRegistries.MOOD_SCANNER.get()) || held.isEmpty()) {
+        if (handledAction) {
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         }
