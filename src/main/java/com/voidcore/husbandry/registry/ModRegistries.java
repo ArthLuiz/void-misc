@@ -1,6 +1,7 @@
 package com.voidcore.husbandry.registry;
 
 import com.voidcore.husbandry.VoidHusbandryMod;
+import com.voidcore.husbandry.block.TapperBlock;
 import com.voidcore.husbandry.item.DrinkItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -9,7 +10,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import com.voidcore.husbandry.block.TapperBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
