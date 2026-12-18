@@ -55,5 +55,13 @@
   "message.voidhusbandry.animal_mood.very_happy": "%s está muito feliz hoje!",
   "message.voidhusbandry.animal_mood.calm": "%s parece tranquilo hoje.",
   "message.voidhusbandry.animal_mood.fed_but_low": "%s já comeu hoje, mas ainda parece sem ânimo.",
-  "message.voidhusbandry.animal_mood.hungry": "%s parece chateado ou com fome."
+  "message.voidhusbandry.animal_mood.hungry": "%s parece chateado ou com fome.",
+  "block.voidhusbandry.auto_tapper": "Torneirinha Automática",
+  "item.voidhusbandry.auto_tapper": "Torneirinha Automática",
+  "item.voidhusbandry.oak_resin": "Resina de Carvalho",
+  "item.voidhusbandry.maple_syrup": "Xarope de Bordo",
+  "item.voidhusbandry.sap": "Seiva",
+  "item.voidhusbandry.mystic_syrup": "Xarope Místico",
+  "item.voidhusbandry.black_lotus": "Lótus Negro",
+  "tooltip.voidhusbandry.auto_tapper": "Armazena até 10.000 mB de fluido extraído da árvore. Retire com uma tubulação de fluidos."
 }
