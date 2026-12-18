@@ -11,6 +11,14 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    maven {
+        name = "wd Maven"
+        url = "https://wdiscute.github.io"
+    }
+    maven {
+        name = "Curse Maven"
+        url = "https://cursemaven.com"
+    }
     flatDir {
         dirs 'libs'
     }
@@ -44,6 +52,8 @@ neoForge {
 
 dependencies {
     compileOnly files('libs/SereneSeasons-neoforge-1.21.1-10.1.0.3.jar')
+    compileOnly "curse.maven:artisan-machines-1801755:10316037"
+    compileOnly "com.wdiscute:wdUtils:2.3-NEOFORGE-1.21.1"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
