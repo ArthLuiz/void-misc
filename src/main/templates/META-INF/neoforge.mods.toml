@@ -14,3 +14,10 @@ description='''Animal husbandry and seasonal quality produce for NeoForge 1.21.1
     versionRange="[21.1,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.voidhusbandry]]
+    modId="artisan_machines"
+    type="required"
+    versionRange="[0.8,)"
+    ordering="AFTER"
+    side="BOTH"
