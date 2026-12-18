@@ -33,6 +33,7 @@ public final class AutoTapperBlockEntity extends BlockEntity {
             if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     };
+    private int productionTicks;
 
     public AutoTapperBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(), pos, state);
@@ -44,7 +45,7 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutoTapperBlockEntity be) {
-        if (level.isClientSide || level.getGameTime() % TICKS_PER_PRODUCTION_STEP != 0) return;
+        if (level.isClientSide) return;
 
         BlockPos logPos = pos.relative(state.getValue(AutoTapperBlock.FACING).getOpposite());
         BlockState logState = level.getBlockState(logPos);
@@ -55,10 +56,18 @@ public final class AutoTapperBlockEntity extends BlockEntity {
         if (!invalid && be.tank.getFluidAmount() < CAPACITY) {
             FluidStack stored = be.tank.getFluid();
             if (stored.isEmpty() || stored.is(outputFluid)) {
-                int hours = Math.max(1, recipe.first());
-                int productionPerStep = Math.max(1, Math.round(10.0f / (hours / 24.0f)));
-                be.tank.fill(new FluidStack(outputFluid, productionPerStep), IFluidHandler.FluidAction.EXECUTE);
+                be.productionTicks++;
+                if (be.productionTicks >= TICKS_PER_PRODUCTION_STEP) {
+                    int hours = Math.max(1, recipe.first());
+                    int productionPerStep = Math.max(1, Math.round(10.0f / (hours / 24.0f)));
+                    be.tank.fill(new FluidStack(outputFluid, productionPerStep), IFluidHandler.FluidAction.EXECUTE);
+                    be.productionTicks = 0;
+                }
+            } else {
+                be.productionTicks = 0;
             }
+        } else {
+            be.productionTicks = 0;
         }
 
         BlockState current = level.getBlockState(pos);
@@ -100,11 +109,13 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put(TANK_TAG, tank.writeToNBT(registries, new CompoundTag()));
+        tag.putInt("ProductionTicks", productionTicks);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains(TANK_TAG)) tank.readFromNBT(registries, tag.getCompound(TANK_TAG));
+        productionTicks = Math.max(0, tag.getInt("ProductionTicks"));
     }
 }
