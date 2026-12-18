@@ -59,5 +59,10 @@
   "item.voidhusbandry.sap": "Seiva",
   "item.voidhusbandry.mystic_syrup": "Xarope Místico",
   "item.voidhusbandry.black_lotus": "Lótus Negro",
-  "tooltip.voidhusbandry.auto_tapper": "Extrai os itens definidos pelo Artisan Machines. Um funil abaixo pode recolher a produção."
+  "tooltip.voidhusbandry.auto_tapper": "Acumula resina e xaropes para extração por tubos de fluido.",
+  "fluid.voidhusbandry.pine_tar": "Breu de Pinheiro",
+  "fluid.voidhusbandry.oak_resin": "Resina de Carvalho",
+  "fluid.voidhusbandry.maple_syrup": "Xarope de Bordo",
+  "fluid.voidhusbandry.sap": "Seiva",
+  "fluid.voidhusbandry.mystic_syrup": "Xarope Místico"
 }

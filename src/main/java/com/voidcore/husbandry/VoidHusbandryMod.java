@@ -4,6 +4,7 @@ import com.voidcore.husbandry.config.ModConfig;
 import com.voidcore.husbandry.husbandry.AnimalEventHandler;
 import com.voidcore.husbandry.network.AnimalStatusPayload;
 import com.voidcore.husbandry.registry.ModRegistries;
+import com.voidcore.husbandry.registry.ModFluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -23,6 +24,8 @@ public class VoidHusbandryMod {
         ModRegistries.ITEMS.register(modEventBus);
         ModRegistries.CREATIVE_TABS.register(modEventBus);
         ModRegistries.BLOCK_ENTITIES.register(modEventBus);
+        ModFluids.TYPES.register(modEventBus);
+        ModFluids.FLUIDS.register(modEventBus);
         modEventBus.addListener(com.voidcore.husbandry.block.entity.AutoTapperBlockEntity::registerCapabilities);
 
         modEventBus.addListener(this::registerPayloads);

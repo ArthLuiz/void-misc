@@ -1,8 +1,8 @@
 package com.voidcore.husbandry.block.entity;
 
 import com.voidcore.husbandry.block.AutoTapperBlock;
+import com.voidcore.husbandry.registry.ModFluids;
 import com.voidcore.husbandry.registry.ModRegistries;
-import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
@@ -10,104 +10,77 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-
-import java.util.ArrayList;
-import java.util.List;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public final class AutoTapperBlockEntity extends BlockEntity {
-    private static final int TICKS_PER_GAME_HOUR = 1_000;
-    private static final String INVENTORY_TAG = "Inventory";
-    private static final String PROGRESS_TAG = "ProgressTicks";
+    private static final int TICKS_PER_PRODUCTION_STEP = 200;
+    private static final int CAPACITY = 10_000;
+    private static final String TANK_TAG = "Tank";
 
-    private final ItemStackHandler inventory = new ItemStackHandler(9) {
+    private final FluidTank tank = new FluidTank(CAPACITY) {
         @Override
-        protected void onContentsChanged(int slot) {
+        protected void onContentsChanged() {
             setChanged();
             if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
     };
-    private int progressTicks;
 
     public AutoTapperBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(), pos, state);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
-                ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(), (be, side) -> be.inventory);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+                ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(), (be, side) -> be.tank);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutoTapperBlockEntity be) {
-        if (level.isClientSide) return;
+        if (level.isClientSide || level.getGameTime() % TICKS_PER_PRODUCTION_STEP != 0) return;
 
         BlockPos logPos = pos.relative(state.getValue(AutoTapperBlock.FACING).getOpposite());
         BlockState logState = level.getBlockState(logPos);
         Utils.Duo<Integer, ?> recipe = ArtisanDataMaps.getTapper(logState);
-        boolean blocked = hasOtherTapper(level, logPos, pos);
-        boolean invalid = recipe == null || blocked;
+        var outputFluid = getOutputFluid(BuiltInRegistries.BLOCK.getKey(logState.getBlock()));
+        boolean invalid = recipe == null || outputFluid == null || hasOtherTapper(level, logPos, pos);
 
-        if (invalid) {
-            be.progressTicks = 0;
-        } else if (be.hasOutputSpace()) {
-            int duration = Math.max(1, recipe.first()) * TICKS_PER_GAME_HOUR;
-            be.progressTicks++;
-            if (be.progressTicks >= duration) {
-                be.finishBatch(level, recipe);
+        if (!invalid && be.tank.getFluidAmount() < CAPACITY) {
+            FluidStack stored = be.tank.getFluid();
+            if (stored.isEmpty() || stored.is(outputFluid)) {
+                int hours = Math.max(1, recipe.first());
+                int productionPerStep = Math.max(1, Math.round(10.0f / (hours / 24.0f)));
+                be.tank.fill(new FluidStack(outputFluid, productionPerStep), IFluidHandler.FluidAction.EXECUTE);
             }
         }
 
         BlockState current = level.getBlockState(pos);
-        boolean active = !invalid && be.progressTicks > 0;
-        if (current.getValue(AutoTapperBlock.ERROR) != invalid || current.getValue(AutoTapperBlock.ACTIVE) != active) {
-            level.setBlock(pos, current.setValue(AutoTapperBlock.ERROR, invalid).setValue(AutoTapperBlock.ACTIVE, active), 3);
+        if (current.getValue(AutoTapperBlock.ERROR) != invalid || current.getValue(AutoTapperBlock.ACTIVE)) {
+            level.setBlock(pos, current.setValue(AutoTapperBlock.ERROR, invalid)
+                    .setValue(AutoTapperBlock.ACTIVE, false), 3);
         }
     }
 
-    private boolean hasOutputSpace() {
-        for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.isEmpty() || stack.getCount() < stack.getMaxStackSize()) return true;
+    private static Fluid getOutputFluid(ResourceLocation logId) {
+        String id = logId.toString();
+        if (id.equals("minecraft:spruce_log") || id.equals("meadow:pine_log") || id.equals("windswept:pine_log")) {
+            return ModFluids.PINE_TAR.get();
         }
-        return false;
-    }
-
-    public void dropContents(Level level) {
-        for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty()) {
-                net.minecraft.world.level.block.Block.popResource(level, worldPosition, stack);
-                inventory.setStackInSlot(slot, ItemStack.EMPTY);
-            }
+        if (id.equals("minecraft:oak_log") || id.equals("minecraft:dark_oak_log")
+                || id.equals("mysticaloaktree:wise_oak")) {
+            return ModFluids.OAK_RESIN.get();
         }
-    }
-
-    private void finishBatch(Level level, Utils.Duo<Integer, ?> recipe) {
-        @SuppressWarnings("unchecked")
-        List<ChancedStack> results = (List<ChancedStack>) recipe.second();
-        List<ItemStack> output = ChancedStack.roll(results, level.getRandom());
-        List<ItemStack> overflow = new ArrayList<>();
-        for (ItemStack stack : output) {
-            ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, stack.copy(), false);
-            if (!remainder.isEmpty()) overflow.add(remainder);
-        }
-        for (ItemStack stack : overflow) {
-            net.minecraft.world.level.block.Block.popResource(level, worldPosition, stack);
-        }
-        progressTicks = 0;
-        setChanged();
+        if (id.equals("autumnity:maple_log")) return ModFluids.MAPLE_SYRUP.get();
+        if (id.equals("minecraft:acacia_log")) return ModFluids.SAP.get();
+        if (id.equals("cluttered:willow_log")) return ModFluids.MYSTIC_SYRUP.get();
+        return null;
     }
 
     private static boolean hasOtherTapper(Level level, BlockPos logPos, BlockPos ownPos) {
@@ -126,14 +99,12 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put(INVENTORY_TAG, inventory.serializeNBT(registries));
-        tag.putInt(PROGRESS_TAG, progressTicks);
+        tag.put(TANK_TAG, tank.writeToNBT(registries, new CompoundTag()));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains(INVENTORY_TAG)) inventory.deserializeNBT(registries, tag.getCompound(INVENTORY_TAG));
-        progressTicks = Math.max(0, tag.getInt(PROGRESS_TAG));
+        if (tag.contains(TANK_TAG)) tank.readFromNBT(registries, tag.getCompound(TANK_TAG));
     }
 }

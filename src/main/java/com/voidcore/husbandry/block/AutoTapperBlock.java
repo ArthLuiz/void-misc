@@ -61,16 +61,6 @@ public final class AutoTapperBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
-                         BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide
-                && level.getBlockEntity(pos) instanceof AutoTapperBlockEntity blockEntity) {
-            blockEntity.dropContents(level);
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston);
-    }
-
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             net.minecraft.world.level.Level level, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(),

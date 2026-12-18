@@ -52,5 +52,10 @@
   "item.voidhusbandry.sap": "Sap",
   "item.voidhusbandry.mystic_syrup": "Mystic Syrup",
   "item.voidhusbandry.black_lotus": "Black Lotus",
-  "tooltip.voidhusbandry.auto_tapper": "Extracts the items defined by Artisan Machines. A hopper below can collect its output."
+  "tooltip.voidhusbandry.auto_tapper": "Stores resin and syrups for extraction with fluid pipes.",
+  "fluid.voidhusbandry.pine_tar": "Pine Tar",
+  "fluid.voidhusbandry.oak_resin": "Oak Resin",
+  "fluid.voidhusbandry.maple_syrup": "Maple Syrup",
+  "fluid.voidhusbandry.sap": "Sap",
+  "fluid.voidhusbandry.mystic_syrup": "Mystic Syrup"
 }
