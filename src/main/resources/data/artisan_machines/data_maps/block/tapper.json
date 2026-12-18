@@ -57,17 +57,6 @@
         }
       ]
     },
-    "minecraft:pale_oak_log": {
-      "processing_hours": 48,
-      "result": [
-        {
-          "stacks": {
-            "identifier": "minecraft:resin_clump",
-            "count": 32
-          }
-        }
-      ]
-    },
     "meadow:pine_log": {
       "processing_hours": 120,
       "result": [
