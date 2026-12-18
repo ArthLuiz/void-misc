@@ -1,6 +1,8 @@
 package com.voidcore.husbandry.block.entity;
 
 import com.voidcore.husbandry.registry.ModRegistries;
+import com.voidcore.husbandry.block.AutoTapperBlock;
+import com.voidcore.husbandry.block.TapperBlock;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
@@ -61,22 +63,20 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutoTapperBlockEntity be) {
         if (level.isClientSide || level.getGameTime() % 200 != 0) return;
 
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockState logState = level.getBlockState(pos.relative(direction));
-            Utils.Duo<Integer, ?> recipe = ArtisanDataMaps.getTapper(logState);
-            if (recipe == null) continue;
+        BlockPos logPos = pos.relative(state.getValue(AutoTapperBlock.FACING).getOpposite());
+        BlockState logState = level.getBlockState(logPos);
+        Utils.Duo<Integer, ?> recipe = ArtisanDataMaps.getTapper(logState);
+        if (recipe == null || TapperBlock.hasOtherTapper(level, logPos, pos)) return;
 
-            String fluidId = FLUIDS.get(BuiltInRegistries.BLOCK.getKey(logState.getBlock()).toString());
-            if (fluidId == null) continue;
+        String fluidId = FLUIDS.get(BuiltInRegistries.BLOCK.getKey(logState.getBlock()).toString());
+        if (fluidId == null) return;
 
-            var fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluidId));
-            if (fluid == Fluids.EMPTY) continue;
+        var fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluidId));
+        if (fluid == Fluids.EMPTY) return;
 
-            int days = Math.max(1, (int) Math.ceil(recipe.first() / 24.0));
-            int amount = Math.max(1, (int) Math.round(10.0 / days));
-            be.tank.fill(new FluidStack(fluid, amount), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-            return;
-        }
+        int days = Math.max(1, (int) Math.ceil(recipe.first() / 24.0));
+        int amount = Math.max(1, (int) Math.round(10.0 / days));
+        be.tank.fill(new FluidStack(fluid, amount), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
     }
 
     @Override
