@@ -9,6 +9,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import com.voidcore.husbandry.block.TapperBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -28,7 +29,7 @@ public final class ModRegistries {
     public static final DeferredItem<BlockItem> FEED_TROUGH_ITEM = ITEMS.registerSimpleBlockItem("feed_trough", FEED_TROUGH);
 
     public static final DeferredBlock<Block> TAPPER = BLOCKS.register("tapper",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
+            () -> new TapperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
     public static final DeferredItem<BlockItem> TAPPER_ITEM = ITEMS.registerSimpleBlockItem("tapper", TAPPER);
 
     // Maioneses e derivados artesanais
