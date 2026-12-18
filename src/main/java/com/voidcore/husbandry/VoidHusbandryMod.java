@@ -30,6 +30,7 @@ public class VoidHusbandryMod {
 
         modEventBus.addListener(this::registerPayloads);
         NeoForge.EVENT_BUS.register(AnimalEventHandler.class);
+        NeoForge.EVENT_BUS.addListener(com.voidcore.husbandry.mayo.MayonnaiseQualityHandler::onHarvest);
     }
 
     private void registerPayloads(final RegisterPayloadHandlersEvent event) {
