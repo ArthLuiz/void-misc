@@ -20,9 +20,9 @@ repositories {
         url = "https://cursemaven.com"
     }
     maven {
-        name = "Terraformers"
-        url = "https://maven.terraformersmc.com/releases/"
-        content { includeGroup "dev.emi" }
+        name = "Jared's Maven"
+        url = "https://maven.blamejared.com"
+        content { includeGroup "mezz.jei" }
     }
     flatDir {
         dirs 'libs'
@@ -60,7 +60,8 @@ neoForge {
 }
 
 dependencies {
-    compileOnly "dev.emi:emi-neoforge:1.1.24+1.21.1:api"
+    compileOnly "mezz.jei:jei-1.21.1-common-api:19.76.1.484"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.76.1.484"
     compileOnly files('libs/SereneSeasons-neoforge-1.21.1-10.1.0.3.jar')
     compileOnly "curse.maven:artisan-machines-1801755:10316037"
     artisanMachinesApi "curse.maven:artisan-machines-1801755:10316037"

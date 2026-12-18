@@ -30,8 +30,8 @@ description='''Animal husbandry and seasonal quality produce for NeoForge 1.21.1
     side="BOTH"
 
 [[dependencies.voidhusbandry]]
-    modId="emi"
+    modId="jei"
     type="optional"
-    versionRange="[1.1.24,)"
+    versionRange="[19,)"
     ordering="AFTER"
     side="CLIENT"

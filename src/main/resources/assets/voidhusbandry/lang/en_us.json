@@ -57,9 +57,9 @@
   "fluid.voidhusbandry.maple_syrup": "Maple Syrup",
   "fluid.voidhusbandry.sap": "Sap",
   "fluid.voidhusbandry.mystic_syrup": "Mystic Syrup",
-  "emi.category.voidhusbandry.tapping": "Tree tapping",
-  "emi.category.voidhusbandry.spout_filling": "Spout filling",
-  "emi.voidhusbandry.tapping.time": "Time per cycle: %s Minecraft hours",
-  "emi.voidhusbandry.tapping.bottle": "250 mB per bottle",
-  "emi.voidhusbandry.spout.amount": "250 mB per bottle"
+  "jei.category.voidhusbandry.tapping": "Automatic tapping",
+  "jei.voidhusbandry.tapping.day": "%s day",
+  "jei.voidhusbandry.tapping.days": "%s days",
+  "jei.voidhusbandry.tapping.rate": "Automatic production: %s mB every 10 s",
+  "jei.voidhusbandry.tapping.reference": "Days for Society's manual tapping recipe."
 }

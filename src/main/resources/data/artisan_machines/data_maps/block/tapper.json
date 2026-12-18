@@ -1,21 +1,5 @@
 {
   "values": {
-    "minecraft:birch_log": {
-      "processing_hours": 24,
-      "result": [
-        {
-          "stacks": {
-            "identifier": "minecraft:sugar"
-          }
-        },
-        {
-          "chance": 0.5,
-          "stacks": {
-            "identifier": "minecraft:sugar"
-          }
-        }
-      ]
-    },
     "minecraft:spruce_log": {
       "processing_hours": 120,
       "result": [

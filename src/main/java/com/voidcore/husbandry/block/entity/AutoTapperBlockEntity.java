@@ -3,8 +3,6 @@ package com.voidcore.husbandry.block.entity;
 import com.voidcore.husbandry.block.AutoTapperBlock;
 import com.voidcore.husbandry.registry.ModRegistries;
 import com.voidcore.husbandry.tapper.TapperProducts;
-import com.wdiscute.artisan.registry.ArtisanDataMaps;
-import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +21,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 public final class AutoTapperBlockEntity extends BlockEntity {
     private static final int UPDATE_INTERVAL = 20;
     private static final int CAPACITY = 10_000;
-    private static final int BOTTLE_AMOUNT = 250;
+    private static final int PRODUCTION_INTERVAL = 200;
     private static final String TANK_TAG = "Tank";
 
     private final FluidTank tank = new FluidTank(CAPACITY) {
@@ -34,7 +32,7 @@ public final class AutoTapperBlockEntity extends BlockEntity {
         }
     };
     private int ticksUntilUpdate;
-    private long productionRemainder;
+    private int productionTicks;
     private boolean syncPending;
 
     public AutoTapperBlockEntity(BlockPos pos, BlockState state) {
@@ -48,31 +46,26 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutoTapperBlockEntity be) {
-        if (level.isClientSide || --be.ticksUntilUpdate > 0) return;
+        if (level.isClientSide) return;
+        be.productionTicks++;
+        if (--be.ticksUntilUpdate > 0) return;
         be.ticksUntilUpdate = UPDATE_INTERVAL;
 
         BlockPos logPos = pos.relative(state.getValue(AutoTapperBlock.FACING).getOpposite());
-        BlockState logState = level.getBlockState(logPos);
-        TapperProducts.Entry product = TapperProducts.forLog(logState);
-        Utils.Duo<Integer, ?> recipe = product == null ? null : ArtisanDataMaps.getTapper(logState);
-        boolean invalid = recipe == null || hasOtherTapper(level, logPos, pos);
+        TapperProducts.Entry product = TapperProducts.forLog(level.getBlockState(logPos));
+        boolean invalid = product == null || hasOtherTapper(level, logPos, pos);
 
-        if (!invalid && be.tank.getFluidAmount() < CAPACITY) {
-            var fluid = product.fluid().get();
-            FluidStack stored = be.tank.getFluid();
-            if (stored.isEmpty() || stored.is(fluid)) {
-                long duration = Math.max(1, recipe.first()) * 1000L;
-                be.productionRemainder += (long) UPDATE_INTERVAL * BOTTLE_AMOUNT * product.bottles();
-                int amount = (int) (be.productionRemainder / duration);
-                be.productionRemainder %= duration;
-                if (amount > 0) {
-                    be.tank.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
+        if (be.productionTicks >= PRODUCTION_INTERVAL) {
+            be.productionTicks %= PRODUCTION_INTERVAL;
+            if (!invalid) {
+                var fluid = product.fluid().get();
+                FluidStack stored = be.tank.getFluid();
+                if (stored.isEmpty() || stored.is(fluid)) {
+                    be.tank.fill(new FluidStack(fluid, product.amountPerOperation()),
+                            IFluidHandler.FluidAction.EXECUTE);
                 }
-            } else {
-                be.productionRemainder = 0;
             }
-        } else {
-            be.productionRemainder = 0;
+            be.setChanged();
         }
 
         if (state.getValue(AutoTapperBlock.ERROR) != invalid || state.getValue(AutoTapperBlock.ACTIVE)) {
@@ -86,7 +79,7 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     }
 
     private static boolean hasOtherTapper(Level level, BlockPos logPos, BlockPos ownPos) {
-        for (Direction direction : Direction.values()) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos neighbor = logPos.relative(direction);
             if (neighbor.equals(ownPos)) continue;
             String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(neighbor).getBlock()).toString();
@@ -100,14 +93,14 @@ public final class AutoTapperBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put(TANK_TAG, tank.writeToNBT(registries, new CompoundTag()));
-        tag.putLong("ProductionRemainder", productionRemainder);
+        tag.putInt("ProductionTicks", productionTicks);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains(TANK_TAG)) tank.readFromNBT(registries, tag.getCompound(TANK_TAG));
-        productionRemainder = Math.max(0, tag.getLong("ProductionRemainder"));
+        productionTicks = Math.floorMod(tag.getInt("ProductionTicks"), PRODUCTION_INTERVAL);
     }
 
     @Override

@@ -64,9 +64,9 @@
   "fluid.voidhusbandry.maple_syrup": "Xarope de Bordo",
   "fluid.voidhusbandry.sap": "Seiva",
   "fluid.voidhusbandry.mystic_syrup": "Xarope Místico",
-  "emi.category.voidhusbandry.tapping": "Extração de árvores",
-  "emi.category.voidhusbandry.spout_filling": "Envase com a Spout",
-  "emi.voidhusbandry.tapping.time": "Tempo por ciclo: %s h de Minecraft",
-  "emi.voidhusbandry.tapping.bottle": "250 mB por frasco",
-  "emi.voidhusbandry.spout.amount": "250 mB por garrafa"
+  "jei.category.voidhusbandry.tapping": "Extração automática",
+  "jei.voidhusbandry.tapping.day": "%s dia",
+  "jei.voidhusbandry.tapping.days": "%s dias",
+  "jei.voidhusbandry.tapping.rate": "Produção automática: %s mB a cada 10 s",
+  "jei.voidhusbandry.tapping.reference": "Dias da receita de extração manual do Society."
 }
