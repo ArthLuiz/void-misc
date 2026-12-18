@@ -22,6 +22,8 @@ public class VoidHusbandryMod {
         ModRegistries.BLOCKS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
         ModRegistries.CREATIVE_TABS.register(modEventBus);
+        ModRegistries.BLOCK_ENTITIES.register(modEventBus);
+        modEventBus.addListener(com.voidcore.husbandry.block.entity.AutoTapperBlockEntity::registerCapabilities);
 
         modEventBus.addListener(this::registerPayloads);
         NeoForge.EVENT_BUS.register(AnimalEventHandler.class);
