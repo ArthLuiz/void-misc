@@ -168,7 +168,6 @@ public final class AnimalEventHandler {
             }
             data.save(animal);
 
-            String animalName = animal.getDisplayName().getString();
             Component moodLine;
             if (data.mood >= 150) {
                 moodLine = Component.literal("☺ ").withStyle(ChatFormatting.GREEN)
