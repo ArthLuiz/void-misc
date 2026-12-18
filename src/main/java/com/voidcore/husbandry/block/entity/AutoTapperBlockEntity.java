@@ -30,7 +30,6 @@ public final class AutoTapperBlockEntity extends BlockEntity {
             Map.entry("windswept:pine_log", "society:pine_tar"),
             Map.entry("minecraft:oak_log", "society:oak_resin"),
             Map.entry("minecraft:dark_oak_log", "society:oak_resin"),
-            Map.entry("minecraft:pale_oak_log", "society:oak_resin"),
             Map.entry("mysticaloaktree:wise_oak", "society:oak_resin"),
             Map.entry("autumnity:maple_log", "society:maple_syrup"),
             Map.entry("minecraft:acacia_log", "create_central_kitchen:sap"),
