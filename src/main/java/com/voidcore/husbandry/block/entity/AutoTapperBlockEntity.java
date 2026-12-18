@@ -84,6 +84,16 @@ public final class AutoTapperBlockEntity extends BlockEntity {
         return false;
     }
 
+    public void dropContents(Level level) {
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                net.minecraft.world.level.block.Block.popResource(level, worldPosition, stack);
+                inventory.setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        }
+    }
+
     private void finishBatch(Level level, Utils.Duo<Integer, ?> recipe) {
         @SuppressWarnings("unchecked")
         List<ChancedStack> results = (List<ChancedStack>) recipe.second();
