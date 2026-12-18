@@ -172,13 +172,20 @@ public final class AnimalEventHandler {
             Component moodLine;
             if (data.mood >= 150) {
                 moodLine = Component.literal("☺ ").withStyle(ChatFormatting.GREEN)
-                        .append(Component.literal(animalName + " está muito feliz hoje!").withStyle(ChatFormatting.WHITE));
+                        .append(Component.translatable("message.voidhusbandry.animal_mood.very_happy", animal.getDisplayName())
+                                .withStyle(ChatFormatting.WHITE));
             } else if (data.mood >= 90) {
                 moodLine = Component.literal("☺ ").withStyle(ChatFormatting.YELLOW)
-                        .append(Component.literal(animalName + " parece tranquilo hoje.").withStyle(ChatFormatting.WHITE));
+                        .append(Component.translatable("message.voidhusbandry.animal_mood.calm", animal.getDisplayName())
+                                .withStyle(ChatFormatting.WHITE));
+            } else if (data.fedToday) {
+                moodLine = Component.literal("☺ ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.translatable("message.voidhusbandry.animal_mood.fed_but_low", animal.getDisplayName())
+                                .withStyle(ChatFormatting.GRAY));
             } else {
                 moodLine = Component.literal("☹ ").withStyle(ChatFormatting.RED)
-                        .append(Component.literal(animalName + " parece chateado ou com fome.").withStyle(ChatFormatting.GRAY));
+                        .append(Component.translatable("message.voidhusbandry.animal_mood.hungry", animal.getDisplayName())
+                                .withStyle(ChatFormatting.GRAY));
             }
             player.displayClientMessage(moodLine, true);
 
