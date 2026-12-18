@@ -52,5 +52,5 @@
   "item.voidhusbandry.sap": "Sap",
   "item.voidhusbandry.mystic_syrup": "Mystic Syrup",
   "item.voidhusbandry.black_lotus": "Black Lotus",
-  "tooltip.voidhusbandry.auto_tapper": "Stores up to 10,000 mB of extracted tree fluid. Drain it with a fluid pipe."
+  "tooltip.voidhusbandry.auto_tapper": "Extracts the items defined by Artisan Machines. A hopper below can collect its output."
 }
