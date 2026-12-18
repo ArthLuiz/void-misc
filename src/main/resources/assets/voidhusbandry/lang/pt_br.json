@@ -41,5 +41,19 @@
   "item.voidhusbandry.cracked_egg": "Ovo Rachado",
   "item.voidhusbandry.large_egg": "Ovo Grande",
   "item.voidhusbandry.large_duck_egg": "Ovo de Pato Grande",
-  "item.voidhusbandry.ostrich_egg": "Ovo de Avestruz"
+  "item.voidhusbandry.ostrich_egg": "Ovo de Avestruz",
+  "tooltip.voidhusbandry.animal_feed": "Alimenta animais manualmente ou usando cochos",
+  "tooltip.voidhusbandry.candied_animal_feed": "Alimenta os animais e fortalece o vínculo com eles",
+  "tooltip.voidhusbandry.mana_feed": "Alimenta os animais com ração encantada",
+  "tooltip.voidhusbandry.milk_pail": "Ordenha vacas, cabras e ovelhas",
+  "tooltip.voidhusbandry.magic_shears": "Tosquia animais para obter lã fina",
+  "tooltip.voidhusbandry.mood_scanner": "Examina o humor, o vínculo e a produção do animal",
+  "tooltip.voidhusbandry.friendship_necklace": "Presenteie um animal para fortalecer o vínculo",
+  "tooltip.voidhusbandry.animal_cracker": "Dobra a produção de itens do animal",
+  "tooltip.voidhusbandry.feed_trough": "Alimenta automaticamente os animais próximos",
+  "tooltip.voidhusbandry.tapper": "Instale na lateral de um tronco para extrair resina sazonal",
+  "message.voidhusbandry.animal_mood.very_happy": "%s está muito feliz hoje!",
+  "message.voidhusbandry.animal_mood.calm": "%s parece tranquilo hoje.",
+  "message.voidhusbandry.animal_mood.fed_but_low": "%s já comeu hoje, mas ainda parece sem ânimo.",
+  "message.voidhusbandry.animal_mood.hungry": "%s parece chateado ou com fome."
 }
