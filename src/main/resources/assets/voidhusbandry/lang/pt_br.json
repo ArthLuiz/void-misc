@@ -1,7 +1,4 @@
 {
-  "block.voidhusbandry.tapper": "Torneirinha",
-  "block.voidhusbandry.tapper.tooltip": "Extrai Resinas Sazonais",
-  "item.voidhusbandry.tapper": "Torneirinha",
   "block.voidhusbandry.feed_trough": "Comedouro",
   "item.voidhusbandry.feed_trough": "Comedouro",
   "block.voidhusbandry.mayonnaise_machine": "Máquina de Maionese",
@@ -51,7 +48,6 @@
   "tooltip.voidhusbandry.friendship_necklace": "Presenteie um animal para fortalecer o vínculo",
   "tooltip.voidhusbandry.animal_cracker": "Dobra a produção de itens do animal",
   "tooltip.voidhusbandry.feed_trough": "Alimenta automaticamente os animais próximos",
-  "tooltip.voidhusbandry.tapper": "Instale na lateral de um tronco para extrair resina sazonal",
   "message.voidhusbandry.animal_mood.very_happy": "%s está muito feliz hoje!",
   "message.voidhusbandry.animal_mood.calm": "%s parece tranquilo hoje.",
   "message.voidhusbandry.animal_mood.fed_but_low": "%s já comeu hoje, mas ainda parece sem ânimo.",

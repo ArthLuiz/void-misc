@@ -1,7 +1,6 @@
 {
   "itemGroup.voidhusbandry": "Void Husbandry",
   "block.voidhusbandry.feed_trough": "Feed Trough",
-  "block.voidhusbandry.tapper": "Tapper",
   "item.voidhusbandry.pine_tar": "Pine Tar",
   "item.voidhusbandry.mayonnaise": "Mayonnaise",
   "item.voidhusbandry.golden_mayonnaise": "Golden Mayonnaise",
@@ -42,7 +41,6 @@
   "tooltip.voidhusbandry.friendship_necklace": "Give it to an animal to strengthen your bond",
   "tooltip.voidhusbandry.animal_cracker": "Doubles the animal's item production",
   "tooltip.voidhusbandry.feed_trough": "Automatically feeds nearby animals",
-  "tooltip.voidhusbandry.tapper": "Place against a tree trunk to collect seasonal resin",
   "message.voidhusbandry.animal_mood.very_happy": "%s is very happy today!",
   "message.voidhusbandry.animal_mood.calm": "%s seems content today.",
   "message.voidhusbandry.animal_mood.fed_but_low": "%s has eaten today, but still seems low on energy.",
@@ -54,5 +52,5 @@
   "item.voidhusbandry.sap": "Sap",
   "item.voidhusbandry.mystic_syrup": "Mystic Syrup",
   "item.voidhusbandry.black_lotus": "Black Lotus",
-  "tooltip.voidhusbandry.auto_tapper": "Stores up to 10,000 mB of tree fluid. Extract it with a fluid pipe."
+  "tooltip.voidhusbandry.auto_tapper": "Stores up to 10,000 mB of extracted tree fluid. Drain it with a fluid pipe."
 }

@@ -1,19 +1,16 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "voidhusbandry:block/auto_tapper"
-    },
-    "facing=east": {
-      "model": "voidhusbandry:block/auto_tapper",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "voidhusbandry:block/auto_tapper",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "voidhusbandry:block/auto_tapper",
-      "y": 270
-    }
-  }
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "voidhusbandry:block/auto_tapper" } },
+    { "when": { "facing": "east" }, "apply": { "model": "voidhusbandry:block/auto_tapper", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "voidhusbandry:block/auto_tapper", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "voidhusbandry:block/auto_tapper", "y": 270 } },
+    { "when": { "error": "true", "facing": "north" }, "apply": { "model": "voidhusbandry:block/error" } },
+    { "when": { "error": "true", "facing": "east" }, "apply": { "model": "voidhusbandry:block/error", "y": 90 } },
+    { "when": { "error": "true", "facing": "south" }, "apply": { "model": "voidhusbandry:block/error", "y": 180 } },
+    { "when": { "error": "true", "facing": "west" }, "apply": { "model": "voidhusbandry:block/error", "y": 270 } },
+    { "when": { "active": "true", "facing": "north" }, "apply": { "model": "voidhusbandry:block/machine_done" } },
+    { "when": { "active": "true", "facing": "east" }, "apply": { "model": "voidhusbandry:block/machine_done", "y": 90 } },
+    { "when": { "active": "true", "facing": "south" }, "apply": { "model": "voidhusbandry:block/machine_done", "y": 180 } },
+    { "when": { "active": "true", "facing": "west" }, "apply": { "model": "voidhusbandry:block/machine_done", "y": 270 } }
+  ]
 }

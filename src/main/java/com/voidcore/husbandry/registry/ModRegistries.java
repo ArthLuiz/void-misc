@@ -1,9 +1,7 @@
 package com.voidcore.husbandry.registry;
 
 import com.voidcore.husbandry.VoidHusbandryMod;
-import com.voidcore.husbandry.block.TapperBlock;
 import com.voidcore.husbandry.block.AutoTapperBlock;
-import com.voidcore.husbandry.block.entity.TapperBlockEntity;
 import com.voidcore.husbandry.block.entity.AutoTapperBlockEntity;
 import com.voidcore.husbandry.item.DrinkItem;
 import net.minecraft.core.registries.Registries;
@@ -33,15 +31,10 @@ public final class ModRegistries {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.5F)));
     public static final DeferredItem<BlockItem> FEED_TROUGH_ITEM = ITEMS.registerSimpleBlockItem("feed_trough", FEED_TROUGH);
 
-    public static final DeferredBlock<Block> TAPPER = BLOCKS.register("tapper",
-            () -> new TapperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
-    public static final DeferredItem<BlockItem> TAPPER_ITEM = ITEMS.registerSimpleBlockItem("tapper", TAPPER);
     public static final DeferredBlock<Block> AUTO_TAPPER = BLOCKS.register("auto_tapper",
             () -> new AutoTapperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
     public static final DeferredItem<BlockItem> AUTO_TAPPER_ITEM = ITEMS.registerSimpleBlockItem("auto_tapper", AUTO_TAPPER);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TapperBlockEntity>> TAPPER_BLOCK_ENTITY =
-            BLOCK_ENTITIES.register("tapper", () -> BlockEntityType.Builder.of(TapperBlockEntity::new, TAPPER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoTapperBlockEntity>> AUTO_TAPPER_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("auto_tapper", () -> BlockEntityType.Builder.of(AutoTapperBlockEntity::new, AUTO_TAPPER.get()).build(null));
 
@@ -95,7 +88,6 @@ public final class ModRegistries {
                     .icon(() -> MAYONNAISE.get().getDefaultInstance())
                     .displayItems((params, output) -> {
                         output.accept(FEED_TROUGH_ITEM.get());
-                        output.accept(TAPPER_ITEM.get());
                         output.accept(AUTO_TAPPER_ITEM.get());
                         output.accept(PINE_TAR.get());
                         output.accept(OAK_RESIN.get());

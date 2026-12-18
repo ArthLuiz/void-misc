@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "voidhusbandry:item/maple_syrup"
+  },
+  "parent": "minecraft:item/generated"
+}

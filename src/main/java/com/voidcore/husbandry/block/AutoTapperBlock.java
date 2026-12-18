@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -22,11 +23,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class AutoTapperBlock extends BaseEntityBlock {
     public static final MapCodec<AutoTapperBlock> CODEC = simpleCodec(AutoTapperBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape SHAPE = box(1, 0, 1, 15, 16, 15);
+    public static final BooleanProperty ERROR = BooleanProperty.create("error");
+    public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    private static final VoxelShape SHAPE = box(2, 0, 2, 14, 18, 16);
 
     public AutoTapperBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ERROR, false).setValue(ACTIVE, false));
     }
 
     @Override
@@ -36,7 +39,7 @@ public final class AutoTapperBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, ERROR, ACTIVE);
     }
 
     @Override

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "voidhusbandry:item/sap"
+  },
+  "parent": "minecraft:item/generated"
+}

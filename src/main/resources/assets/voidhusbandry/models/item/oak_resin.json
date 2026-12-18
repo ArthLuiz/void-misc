@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "voidhusbandry:item/oak_resin"
+  },
+  "parent": "minecraft:item/generated"
+}

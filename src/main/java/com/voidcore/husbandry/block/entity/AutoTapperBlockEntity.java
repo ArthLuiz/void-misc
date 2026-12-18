@@ -1,8 +1,7 @@
 package com.voidcore.husbandry.block.entity;
 
-import com.voidcore.husbandry.registry.ModRegistries;
 import com.voidcore.husbandry.block.AutoTapperBlock;
-import com.voidcore.husbandry.block.TapperBlock;
+import com.voidcore.husbandry.registry.ModRegistries;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
@@ -17,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.world.level.material.Fluids;
 
@@ -65,17 +65,35 @@ public final class AutoTapperBlockEntity extends BlockEntity {
         BlockPos logPos = pos.relative(state.getValue(AutoTapperBlock.FACING).getOpposite());
         BlockState logState = level.getBlockState(logPos);
         Utils.Duo<Integer, ?> recipe = ArtisanDataMaps.getTapper(logState);
-        if (recipe == null || TapperBlock.hasOtherTapper(level, logPos, pos)) return;
-
         String fluidId = FLUIDS.get(BuiltInRegistries.BLOCK.getKey(logState.getBlock()).toString());
-        if (fluidId == null) return;
+        boolean blocked = hasOtherTapper(level, logPos, pos);
+        var fluid = fluidId == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluidId));
+        boolean invalid = recipe == null || blocked || fluid == Fluids.EMPTY;
 
-        var fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluidId));
-        if (fluid == Fluids.EMPTY) return;
+        if (!invalid) {
+            int days = Math.max(1, (int) Math.ceil(recipe.first() / 24.0));
+            int amount = Math.max(1, (int) Math.round(10.0 / days));
+            be.tank.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
+        }
 
-        int days = Math.max(1, (int) Math.ceil(recipe.first() / 24.0));
-        int amount = Math.max(1, (int) Math.round(10.0 / days));
-        be.tank.fill(new FluidStack(fluid, amount), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        BlockState current = level.getBlockState(pos);
+        boolean active = be.tank.getFluidAmount() > 0;
+        if (current.getValue(AutoTapperBlock.ERROR) != invalid || current.getValue(AutoTapperBlock.ACTIVE) != active) {
+            level.setBlock(pos, current.setValue(AutoTapperBlock.ERROR, invalid).setValue(AutoTapperBlock.ACTIVE, active), 3);
+        }
+    }
+
+    private static boolean hasOtherTapper(Level level, BlockPos logPos, BlockPos ownPos) {
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbor = logPos.relative(direction);
+            if (neighbor.equals(ownPos)) continue;
+            String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(neighbor).getBlock()).toString();
+            if (id.equals("artisan_machines:tapper") || id.equals("society:tapper")
+                    || id.equals("society:auto_tapper") || id.equals("voidhusbandry:auto_tapper")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

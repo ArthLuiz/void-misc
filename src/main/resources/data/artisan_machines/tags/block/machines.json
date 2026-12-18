@@ -18,7 +18,6 @@
     "artisan_machines:charging_rod",
     "artisan_machines:espresso_machine",
     "artisan_machines:tapper",
-    "artisan_machines:mushroom_log",
-    "voidhusbandry:tapper"
+    "artisan_machines:mushroom_log"
   ]
 }

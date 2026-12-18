@@ -1,0 +1,7 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "voidhusbandry:block/tapper/tap",
+		"particle": "voidhusbandry:block/tapper/tap"
+	}
+}
