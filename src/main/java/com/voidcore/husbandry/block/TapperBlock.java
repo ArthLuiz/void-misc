@@ -1,48 +1,27 @@
 package com.voidcore.husbandry.block;
 
-import com.mojang.serialization.MapCodec;
+import com.voidcore.husbandry.block.entity.TapperBlockEntity;
+import com.voidcore.husbandry.registry.ModRegistries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class TapperBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<TapperBlock> CODEC = simpleCodec(TapperBlock::new);
-    private static final VoxelShape SHAPE = Block.box(3, 0, 6, 13, 16, 16);
-
+public final class TapperBlock extends com.wdiscute.artisan.machines.TapperBlock {
     public TapperBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return ModRegistries.TAPPER_BLOCK_ENTITY.get().create(pos, state);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
-    }
-
-    @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+    public void setPlacedBy(net.minecraft.world.level.Level level, BlockPos pos, BlockState state,
+                            net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof TapperBlockEntity tapper) {
+            tapper.startTapping();
+        }
     }
 }
