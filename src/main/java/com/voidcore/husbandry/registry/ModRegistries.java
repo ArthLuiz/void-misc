@@ -2,8 +2,12 @@ package com.voidcore.husbandry.registry;
 
 import com.voidcore.husbandry.VoidHusbandryMod;
 import com.voidcore.husbandry.block.TapperBlock;
+import com.voidcore.husbandry.block.AutoTapperBlock;
+import com.voidcore.husbandry.block.entity.TapperBlockEntity;
+import com.voidcore.husbandry.block.entity.AutoTapperBlockEntity;
 import com.voidcore.husbandry.item.DrinkItem;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -20,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModRegistries {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(VoidHusbandryMod.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VoidHusbandryMod.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, VoidHusbandryMod.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, VoidHusbandryMod.MOD_ID);
 
@@ -31,6 +36,14 @@ public final class ModRegistries {
     public static final DeferredBlock<Block> TAPPER = BLOCKS.register("tapper",
             () -> new TapperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
     public static final DeferredItem<BlockItem> TAPPER_ITEM = ITEMS.registerSimpleBlockItem("tapper", TAPPER);
+    public static final DeferredBlock<Block> AUTO_TAPPER = BLOCKS.register("auto_tapper",
+            () -> new AutoTapperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().strength(1.5F)));
+    public static final DeferredItem<BlockItem> AUTO_TAPPER_ITEM = ITEMS.registerSimpleBlockItem("auto_tapper", AUTO_TAPPER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TapperBlockEntity>> TAPPER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("tapper", () -> BlockEntityType.Builder.of(TapperBlockEntity::new, TAPPER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoTapperBlockEntity>> AUTO_TAPPER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("auto_tapper", () -> BlockEntityType.Builder.of(AutoTapperBlockEntity::new, AUTO_TAPPER.get()).build(null));
 
     // Maioneses e derivados artesanais
     public static final DeferredItem<Item> MAYONNAISE = registerMayo("mayonnaise", 4, 0.4f);
@@ -44,6 +57,10 @@ public final class ModRegistries {
     public static final DeferredItem<Item> BIRT_MAYONNAISE = registerMayo("birt_mayonnaise", 7, 0.7f);
     public static final DeferredItem<Item> TRUFFLE_OIL = ITEMS.registerSimpleItem("truffle_oil", new Item.Properties().stacksTo(16));
     public static final DeferredItem<Item> PINE_TAR = ITEMS.registerSimpleItem("pine_tar", new Item.Properties().stacksTo(64));
+    public static final DeferredItem<Item> OAK_RESIN = ITEMS.registerSimpleItem("oak_resin", new Item.Properties().stacksTo(64));
+    public static final DeferredItem<Item> MAPLE_SYRUP = ITEMS.registerSimpleItem("maple_syrup", new Item.Properties().stacksTo(64));
+    public static final DeferredItem<Item> SAP = ITEMS.registerSimpleItem("sap", new Item.Properties().stacksTo(64));
+    public static final DeferredItem<Item> MYSTIC_SYRUP = ITEMS.registerSimpleItem("mystic_syrup", new Item.Properties().stacksTo(64));
 
     // Racoes, ferramentas e itens especiais de husbandry
     public static final DeferredItem<Item> ANIMAL_FEED = ITEMS.registerSimpleItem("animal_feed");
@@ -78,7 +95,12 @@ public final class ModRegistries {
                     .displayItems((params, output) -> {
                         output.accept(FEED_TROUGH_ITEM.get());
                         output.accept(TAPPER_ITEM.get());
+                        output.accept(AUTO_TAPPER_ITEM.get());
                         output.accept(PINE_TAR.get());
+                        output.accept(OAK_RESIN.get());
+                        output.accept(MAPLE_SYRUP.get());
+                        output.accept(SAP.get());
+                        output.accept(MYSTIC_SYRUP.get());
                         output.accept(MAYONNAISE.get());
                         output.accept(LARGE_MAYONNAISE.get());
                         output.accept(GOLDEN_MAYONNAISE.get());
