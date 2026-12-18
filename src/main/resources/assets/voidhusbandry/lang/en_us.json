@@ -32,5 +32,19 @@
   "item.voidhusbandry.large_sheep_milk": "Large Sheep Milk",
   "item.voidhusbandry.fine_wool": "Fine Wool",
   "item.voidhusbandry.truffle": "Truffle",
-  "item.voidhusbandry.ostrich_egg": "Ostrich Egg"
+  "item.voidhusbandry.ostrich_egg": "Ostrich Egg",
+  "tooltip.voidhusbandry.animal_feed": "Feed animals by hand or with Feed Troughs",
+  "tooltip.voidhusbandry.candied_animal_feed": "Feed animals and strengthen your bond with them",
+  "tooltip.voidhusbandry.mana_feed": "Feed animals with enchanted feed",
+  "tooltip.voidhusbandry.milk_pail": "Milk cows, goats, and sheep",
+  "tooltip.voidhusbandry.magic_shears": "Shear animals for fine wool",
+  "tooltip.voidhusbandry.mood_scanner": "Check an animal's mood, affection, and production status",
+  "tooltip.voidhusbandry.friendship_necklace": "Give it to an animal to strengthen your bond",
+  "tooltip.voidhusbandry.animal_cracker": "Doubles the animal's item production",
+  "tooltip.voidhusbandry.feed_trough": "Automatically feeds nearby animals",
+  "tooltip.voidhusbandry.tapper": "Place against a tree trunk to collect seasonal resin",
+  "message.voidhusbandry.animal_mood.very_happy": "%s is very happy today!",
+  "message.voidhusbandry.animal_mood.calm": "%s seems content today.",
+  "message.voidhusbandry.animal_mood.fed_but_low": "%s has eaten today, but still seems low on energy.",
+  "message.voidhusbandry.animal_mood.hungry": "%s seems upset or hungry."
 }
