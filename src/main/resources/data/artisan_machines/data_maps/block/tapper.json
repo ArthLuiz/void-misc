@@ -1,0 +1,123 @@
+{
+  "values": {
+    "minecraft:birch_log": {
+      "processing_hours": 24,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "minecraft:sugar"
+          }
+        },
+        {
+          "chance": 0.5,
+          "stacks": {
+            "identifier": "minecraft:sugar"
+          }
+        }
+      ]
+    },
+    "minecraft:spruce_log": {
+      "processing_hours": 120,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:pine_tar"
+          }
+        }
+      ]
+    },
+    "minecraft:oak_log": {
+      "processing_hours": 120,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:oak_resin"
+          }
+        }
+      ]
+    },
+    "minecraft:dark_oak_log": {
+      "processing_hours": 120,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:oak_resin"
+          }
+        }
+      ]
+    },
+    "minecraft:acacia_log": {
+      "processing_hours": 24,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:sap",
+            "count": 4
+          }
+        }
+      ]
+    },
+    "minecraft:pale_oak_log": {
+      "processing_hours": 48,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "minecraft:resin_clump",
+            "count": 32
+          }
+        }
+      ]
+    },
+    "meadow:pine_log": {
+      "processing_hours": 120,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:pine_tar"
+          }
+        }
+      ]
+    },
+    "windswept:pine_log": {
+      "processing_hours": 120,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:pine_tar"
+          }
+        }
+      ]
+    },
+    "autumnity:maple_log": {
+      "processing_hours": 96,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:maple_syrup"
+          }
+        }
+      ]
+    },
+    "mysticaloaktree:wise_oak": {
+      "processing_hours": 48,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:black_lotus",
+            "count": 4
+          }
+        }
+      ]
+    },
+    "cluttered:willow_log": {
+      "processing_hours": 168,
+      "result": [
+        {
+          "stacks": {
+            "identifier": "voidhusbandry:mystic_syrup"
+          }
+        }
+      ]
+    }
+  }
+}
