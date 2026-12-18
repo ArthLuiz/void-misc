@@ -1,17 +1,47 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,state=idle": {
       "model": "voidhusbandry:block/tapper"
     },
-    "facing=east": {
+    "facing=east,state=idle": {
       "model": "voidhusbandry:block/tapper",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,state=idle": {
       "model": "voidhusbandry:block/tapper",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,state=idle": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 270
+    },
+    "facing=north,state=working": {
+      "model": "voidhusbandry:block/tapper"
+    },
+    "facing=east,state=working": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 90
+    },
+    "facing=south,state=working": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 180
+    },
+    "facing=west,state=working": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 270
+    },
+    "facing=north,state=harvestable": {
+      "model": "voidhusbandry:block/tapper"
+    },
+    "facing=east,state=harvestable": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 90
+    },
+    "facing=south,state=harvestable": {
+      "model": "voidhusbandry:block/tapper",
+      "y": 180
+    },
+    "facing=west,state=harvestable": {
       "model": "voidhusbandry:block/tapper",
       "y": 270
     }
