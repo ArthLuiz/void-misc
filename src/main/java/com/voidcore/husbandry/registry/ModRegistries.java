@@ -54,7 +54,6 @@ public final class ModRegistries {
     public static final DeferredItem<Item> MAPLE_SYRUP = ITEMS.registerSimpleItem("maple_syrup", new Item.Properties().stacksTo(64));
     public static final DeferredItem<Item> SAP = ITEMS.registerSimpleItem("sap", new Item.Properties().stacksTo(64));
     public static final DeferredItem<Item> MYSTIC_SYRUP = ITEMS.registerSimpleItem("mystic_syrup", new Item.Properties().stacksTo(64));
-    public static final DeferredItem<Item> BLACK_LOTUS = ITEMS.registerSimpleItem("black_lotus", new Item.Properties().stacksTo(64));
 
     // Racoes, ferramentas e itens especiais de husbandry
     public static final DeferredItem<Item> ANIMAL_FEED = ITEMS.registerSimpleItem("animal_feed");
@@ -94,7 +93,6 @@ public final class ModRegistries {
                         output.accept(MAPLE_SYRUP.get());
                         output.accept(SAP.get());
                         output.accept(MYSTIC_SYRUP.get());
-                        output.accept(BLACK_LOTUS.get());
                         output.accept(MAYONNAISE.get());
                         output.accept(LARGE_MAYONNAISE.get());
                         output.accept(GOLDEN_MAYONNAISE.get());

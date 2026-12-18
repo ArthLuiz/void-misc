@@ -63,6 +63,7 @@ public final class AutoTapperBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             net.minecraft.world.level.Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide) return null;
         return createTickerHelper(type, ModRegistries.AUTO_TAPPER_BLOCK_ENTITY.get(),
                 AutoTapperBlockEntity::serverTick);
     }

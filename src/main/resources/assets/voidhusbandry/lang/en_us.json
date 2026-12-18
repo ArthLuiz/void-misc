@@ -51,11 +51,15 @@
   "item.voidhusbandry.maple_syrup": "Maple Syrup",
   "item.voidhusbandry.sap": "Sap",
   "item.voidhusbandry.mystic_syrup": "Mystic Syrup",
-  "item.voidhusbandry.black_lotus": "Black Lotus",
   "tooltip.voidhusbandry.auto_tapper": "Stores resin and syrups for extraction with fluid pipes.",
   "fluid.voidhusbandry.pine_tar": "Pine Tar",
   "fluid.voidhusbandry.oak_resin": "Oak Resin",
   "fluid.voidhusbandry.maple_syrup": "Maple Syrup",
   "fluid.voidhusbandry.sap": "Sap",
-  "fluid.voidhusbandry.mystic_syrup": "Mystic Syrup"
+  "fluid.voidhusbandry.mystic_syrup": "Mystic Syrup",
+  "emi.category.voidhusbandry.tapping": "Tree tapping",
+  "emi.category.voidhusbandry.spout_filling": "Spout filling",
+  "emi.voidhusbandry.tapping.time": "Time per cycle: %s Minecraft hours",
+  "emi.voidhusbandry.tapping.bottle": "250 mB per bottle",
+  "emi.voidhusbandry.spout.amount": "250 mB per bottle"
 }

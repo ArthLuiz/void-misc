@@ -87,17 +87,6 @@
         }
       ]
     },
-    "mysticaloaktree:wise_oak": {
-      "processing_hours": 48,
-      "result": [
-        {
-          "stacks": {
-            "identifier": "voidhusbandry:black_lotus",
-            "count": 4
-          }
-        }
-      ]
-    },
     "cluttered:willow_log": {
       "processing_hours": 168,
       "result": [

@@ -58,11 +58,15 @@
   "item.voidhusbandry.maple_syrup": "Xarope de Bordo",
   "item.voidhusbandry.sap": "Seiva",
   "item.voidhusbandry.mystic_syrup": "Xarope Místico",
-  "item.voidhusbandry.black_lotus": "Lótus Negro",
   "tooltip.voidhusbandry.auto_tapper": "Acumula resina e xaropes para extração por tubos de fluido.",
   "fluid.voidhusbandry.pine_tar": "Breu de Pinheiro",
   "fluid.voidhusbandry.oak_resin": "Resina de Carvalho",
   "fluid.voidhusbandry.maple_syrup": "Xarope de Bordo",
   "fluid.voidhusbandry.sap": "Seiva",
-  "fluid.voidhusbandry.mystic_syrup": "Xarope Místico"
+  "fluid.voidhusbandry.mystic_syrup": "Xarope Místico",
+  "emi.category.voidhusbandry.tapping": "Extração de árvores",
+  "emi.category.voidhusbandry.spout_filling": "Envase com a Spout",
+  "emi.voidhusbandry.tapping.time": "Tempo por ciclo: %s h de Minecraft",
+  "emi.voidhusbandry.tapping.bottle": "250 mB por frasco",
+  "emi.voidhusbandry.spout.amount": "250 mB por garrafa"
 }
