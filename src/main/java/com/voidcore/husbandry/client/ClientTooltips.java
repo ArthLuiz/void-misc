@@ -42,6 +42,7 @@ public final class ClientTooltips {
         if (item == ModRegistries.ANIMAL_CRACKER.get()) return "tooltip.voidhusbandry.animal_cracker";
         if (item == ModRegistries.FEED_TROUGH_ITEM.get()) return "tooltip.voidhusbandry.feed_trough";
         if (item == ModRegistries.TAPPER_ITEM.get()) return "tooltip.voidhusbandry.tapper";
+        if (item == ModRegistries.AUTO_TAPPER_ITEM.get()) return "tooltip.voidhusbandry.auto_tapper";
         return null;
     }
 }
