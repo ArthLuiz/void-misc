@@ -1,6 +1,8 @@
 package com.voidcore.husbandry.mayo;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -46,7 +48,16 @@ public final class QualityFoodHelper {
         if (stack.isEmpty() || !ModList.get().isLoaded("quality_food")) return QUALITY_NORMAL;
         DataComponentType<?> type = qualityComponent();
         Object quality = type == null ? null : stack.get(type);
-        if (quality == null) return QUALITY_NORMAL;
+        if (quality == null) {
+            var custom = stack.get(DataComponents.CUSTOM_DATA);
+            if (custom == null) return QUALITY_NORMAL;
+            CompoundTag tag = custom.copyTag();
+            if (tag.contains("quality_food", CompoundTag.TAG_COMPOUND)) {
+                CompoundTag legacy = tag.getCompound("quality_food");
+                return Math.max(0, Math.min(QUALITY_DIAMOND, legacy.getInt("quality")));
+            }
+            return QUALITY_NORMAL;
+        }
         try {
             return (int) quality.getClass().getMethod("level").invoke(quality);
         } catch (ReflectiveOperationException ignored) {
@@ -57,7 +68,12 @@ public final class QualityFoodHelper {
     public static void copyQuality(ItemStack input, ItemStack output) {
         if (input.isEmpty() || output.isEmpty() || !ModList.get().isLoaded("quality_food")) return;
         DataComponentType<?> type = qualityComponent();
-        if (type != null) copyComponent(type, input, output);
+        if (type == null) return;
+        if (input.get(type) != null) {
+            copyComponent(type, input, output);
+        } else {
+            applyQualityTier(output, getQualityTier(input));
+        }
     }
 
     private static <T> void copyComponent(DataComponentType<T> type, ItemStack input, ItemStack output) {
