@@ -46,5 +46,13 @@
   "message.voidhusbandry.animal_mood.very_happy": "%s is very happy today!",
   "message.voidhusbandry.animal_mood.calm": "%s seems content today.",
   "message.voidhusbandry.animal_mood.fed_but_low": "%s has eaten today, but still seems low on energy.",
-  "message.voidhusbandry.animal_mood.hungry": "%s seems upset or hungry."
+  "message.voidhusbandry.animal_mood.hungry": "%s seems upset or hungry.",
+  "block.voidhusbandry.auto_tapper": "Auto-Tapper",
+  "item.voidhusbandry.auto_tapper": "Auto-Tapper",
+  "item.voidhusbandry.oak_resin": "Oak Resin",
+  "item.voidhusbandry.maple_syrup": "Maple Syrup",
+  "item.voidhusbandry.sap": "Sap",
+  "item.voidhusbandry.mystic_syrup": "Mystic Syrup",
+  "item.voidhusbandry.black_lotus": "Black Lotus",
+  "tooltip.voidhusbandry.auto_tapper": "Stores up to 10,000 mB of tree fluid. Extract it with a fluid pipe."
 }
