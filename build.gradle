@@ -24,6 +24,10 @@ repositories {
     }
 }
 
+configurations {
+    artisanMachinesApi
+}
+
 base {
     archivesName = mod_id
 }
@@ -53,7 +57,37 @@ neoForge {
 dependencies {
     compileOnly files('libs/SereneSeasons-neoforge-1.21.1-10.1.0.3.jar')
     compileOnly "curse.maven:artisan-machines-1801755:10316037"
-    compileOnly "com.wdiscute:wdUtils:2.3-NEOFORGE-1.21.1"
+    artisanMachinesApi "curse.maven:artisan-machines-1801755:10316037"
+}
+
+def wdUtilsCompileJar = layout.buildDirectory.file("tmp/compile-libs/wdUtils-2.3-NEOFORGE-1.21.1.jar")
+def extractWdUtilsForCompile = tasks.register("extractWdUtilsForCompile") {
+    inputs.files(configurations.artisanMachinesApi)
+    outputs.file(wdUtilsCompileJar)
+
+    doLast {
+        def artisanJar = configurations.artisanMachinesApi.singleFile
+        def jarFile = new java.util.zip.ZipFile(artisanJar)
+        try {
+            def nestedUtils = jarFile.getEntry("META-INF/jarjar/wdUtils-2.3-NEOFORGE-1.21.1.jar")
+            if (nestedUtils == null) {
+                throw new GradleException("Artisan Machines jar does not contain its declared wdUtils 2.3 compile library")
+            }
+
+            def outputFile = wdUtilsCompileJar.get().asFile
+            outputFile.parentFile.mkdirs()
+            jarFile.getInputStream(nestedUtils).withCloseable { input ->
+                outputFile.withOutputStream { output -> output << input }
+            }
+        } finally {
+            jarFile.close()
+        }
+    }
+}
+
+sourceSets.main.compileClasspath += files(wdUtilsCompileJar)
+tasks.named("compileJava").configure {
+    dependsOn(extractWdUtilsForCompile)
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
